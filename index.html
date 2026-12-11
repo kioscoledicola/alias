@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Alias para transferir</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--fg:#14212e;--muted:#536475;--line:#d5dee7;--accent:#0b5cad;--on:#fff;--ok:#137a47}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#18232e;--fg:#eef3f8;--muted:#a3b3c2;--line:#2b3a49;--accent:#6bb2ff;--on:#08131f;--ok:#5fd397;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#18232e;--fg:#eef3f8;--muted:#a3b3c2;--line:#2b3a49;--accent:#6bb2ff;--on:#08131f;--ok:#5fd397;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{box-sizing:border-box;max-width:30rem;margin:0 auto;padding-block:2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.75rem 1.25rem;text-align:center;display:flex;flex-direction:column;gap:1.25rem}
+h1{margin:0;font-size:1.1rem;font-weight:600;color:var(--muted)}
+#alias{font-size:clamp(2.2rem,13vw,3.4rem);font-weight:800;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;border:2px dashed var(--line);border-radius:12px;padding:1rem .5rem}
+button{font:inherit;font-size:1.35rem;font-weight:700;background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:1.1rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#estado{min-height:1.5em;margin:0;font-weight:600;color:var(--ok)}
+dl{margin:0;border-top:1px solid var(--line);padding-top:1.25rem;display:grid;gap:.25rem}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0 0 .6rem;font-size:1.2rem;font-weight:600}
+</style>
+<main>
+  <div class="card">
+    <h1>Alias para transferir</h1>
+    <div id="alias" translate="no">njtori.mp</div>
+    <button id="copiar" type="button">Copiar alias</button>
+    <p id="estado" role="status"></p>
+    <dl>
+      <dt>Titular</dt><dd>Néstor Juan Tori</dd>
+      <dt>Cuenta en</dt><dd>Mercado Pago</dd>
+    </dl>
+  </div>
+</main>
+<script>
+const el = document.getElementById('alias'), estado = document.getElementById('estado'), boton = document.getElementById('copiar');
+function listo(){ estado.textContent = 'Alias copiado. Pegalo en tu app para transferir.'; boton.textContent = 'Copiado ✓'; }
+function manual(){
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  if (ok) listo(); else estado.textContent = 'Mantené apretado el alias y elegí Copiar.';
+}
+boton.addEventListener('click', () => {
+  if (navigator.clipboard) navigator.clipboard.writeText(el.textContent.trim()).then(listo, manual);
+  else manual();
+});
+</script>
+</html>
